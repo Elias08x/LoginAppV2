@@ -1,0 +1,203 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: white;
+    min-height: 100vh;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+    box-shadow: 0 10px 50px rgba(0,0,0,0.2);
+    background-color: white;
+}
+
+/* Venstre og høyre side */
+.side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.side.left {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 0 250px 250px 0;
+}
+
+.side.right {
+    background: #fff;
+    color: #333;
+    
+    border-radius: 0 15px 15px 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.register-panel {
+    background: linear-gradient(135deg, #f6d365, #fda085);
+    color: #333;
+    padding: 50px;
+    border-radius: 30px 0 0 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+/* Overskrifter */
+h1, h2 {
+    margin-bottom: 20px;
+}
+
+/* Form og inputs */
+form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 300px;
+    gap: 12px;
+}
+
+input {
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    transition: 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+/* Knapper */
+button {
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background: #667eea;
+    color: #fff;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #5a67d8;
+}
+
+.alt-btn {
+    background: transparent;
+    border: 2px solid #fff;
+}
+
+.alt-btn:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Forgot password */
+.forgot {
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 15px;
+    display: block;
+    color: #667eea;
+    text-decoration: none;
+}
+
+.forgot:hover {
+    text-decoration: underline;
+}
+
+/* Sosiale ikoner */
+.social-text {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+
+.icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    border: 2px solid #ccc;
+    background: #fff;
+    color: #333;
+    font-size: 1.7rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.icon:hover {
+    transform: scale(1.08);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+}
+
+.icon.google i {
+    color: #db4437;
+}
+.icon.facebook i {
+    color: #3b5998;
+}
+.icon.github i {
+    color: #333;
+}
+
+/* Velkomst-side */
+header {
+    display: flex;
+    justify-content: flex-end;
+    padding: 15px 30px;
+    background: #667eea;
+}
+
+header button {
+    background: #fff;
+    color: #667eea;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+header button:hover {
+    background: #e2e8f0;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px;
+    color: #333;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
