@@ -79,8 +79,37 @@ if (logoutBtn) {
 }
 
 // Sett velkomstmelding
-const welcomeText = document.getElementById('welcomeText');
-if (welcomeText) {
+const userGreeting = document.getElementById('userGreeting');
+if (userGreeting) {
     const user = sessionStorage.getItem('username') || 'Guest';
-    welcomeText.textContent = `Velkommen, ${user}! Velg spill nedenfor.`;
+    userGreeting.textContent = `Velkommen, ${user}! Velg en app nedenfor.`;
+}
+
+// BUTTONS FOR NAVIGATION
+const calculatorBtn = document.getElementById('calculatorBtn');
+if (calculatorBtn) {
+    calculatorBtn.addEventListener('click', () => {
+        window.location.href = 'Components/Calculator/Calc.html';
+    });
+}
+
+const todoListBtn = document.getElementById('todoListBtn');
+if (todoListBtn) {
+    todoListBtn.addEventListener('click', () => {
+        window.location.href = 'Components/Min To-Do List/ToDo.html';
+    });
+}
+
+const stopwatchBtn = document.getElementById('stopwatchBtn');
+if (stopwatchBtn) {
+    stopwatchBtn.addEventListener('click', () => {
+        window.location.href = 'Components/Stoppeklokke/Klokke.html';
+    });
+}
+
+const stivKulingBtn = document.getElementById('stivKulingBtn');
+if (stivKulingBtn) {
+    stivKulingBtn.addEventListener('click', () => {
+        window.location.href = 'Components/Stiv_Kuling/Stiv.html';
+    });
 }

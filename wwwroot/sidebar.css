@@ -1,0 +1,57 @@
+/* Sidebar for app navigation */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 100vh;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 40px;
+    z-index: 1000;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.08);
+}
+.sidebar h2 {
+    margin-bottom: 30px;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+}
+.sidebar a {
+    color: #fff;
+    text-decoration: none;
+    margin: 12px 0;
+    font-size: 1.1rem;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: background 0.2s;
+    width: 100%;
+    text-align: center;
+}
+.sidebar a:hover {
+    background: rgba(255,255,255,0.15);
+}
+.sidebar .logout-btn {
+    margin-top: auto;
+    margin-bottom: 30px;
+    background: #fff;
+    color: #667eea;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 80%;
+    transition: background 0.2s, color 0.2s;
+}
+.sidebar .logout-btn:hover {
+    background: #e2e8f0;
+    color: #333;
+}
+
+/* Push main content to the right when sidebar is present */
+.with-sidebar {
+    margin-left: 200px;
+}

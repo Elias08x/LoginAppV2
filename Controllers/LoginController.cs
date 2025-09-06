@@ -1,29 +1,43 @@
 using Microsoft.AspNetCore.Mvc;
+using LoginApp.Models;
+using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 
-[ApiController]
-[Route("api")]
-public class LoginController : ControllerBase
+namespace LoginApp.Controllers
 {
-    // Midlertidig "database"
-    private static List<LoginRequest> users = new List<LoginRequest>();
-
-    [HttpPost("register")]
-    public IActionResult Register([FromBody] LoginRequest request)
+    [ApiController]
+    [Route("api")]
+    public class LoginController : ControllerBase
     {
-        if (users.Any(u => u.Username == request.Username))
-            return BadRequest(new { message = "Username already exists" });
+        private readonly AppDbContext _db;
 
-        users.Add(request);
-        return Ok(new { message = "User registered successfully!" });
-    }
+        public LoginController(AppDbContext db)
+        {
+            _db = db;
+        }
 
-    [HttpPost("login")]
-    public IActionResult Login([FromBody] LoginRequest request)
-    {
-        var user = users.FirstOrDefault(u => u.Username == request.Username && u.Password == request.Password);
-        if (user == null)
-            return BadRequest(new { message = "Invalid username or password" });
+        [HttpPost("register")]
+        public async Task<IActionResult> Register([FromBody] User user)
+        {
+            if (await _db.Users.AnyAsync(u => u.Username == user.Username))
+                return BadRequest(new { message = "Username already exists" });
 
-        return Ok(new { message = "Login successful!" });
+            _db.Users.Add(user);
+            await _db.SaveChangesAsync();
+
+            return Ok(new { message = "User registered!" });
+        }
+
+        [HttpPost("login")]
+        public async Task<IActionResult> Login([FromBody] User user)
+        {
+            var existingUser = await _db.Users.FirstOrDefaultAsync(u =>
+                u.Username == user.Username && u.Password == user.Password);
+
+            if (existingUser == null)
+                return BadRequest(new { message = "Invalid credentials" });
+
+            return Ok(new { message = "Login successful!" });
+        }
     }
 }
